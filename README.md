@@ -272,6 +272,8 @@ PKCS#7 output. `docs/INTEROP.md` has the details. A few caveats apply:
 - [`docs/MIGRATING-FROM-WOLFSCEP.md`](docs/MIGRATING-FROM-WOLFSCEP.md) — moving an
   existing wolfSCEP integration to wolfCert: call mapping, the behavioural
   differences, and a worked enrollment.
+- [`ChangeLog.md`](ChangeLog.md) - release notes, and the changes an
+  application makes to upgrade from 0.1.0.
 
 ## License
 

@@ -257,6 +257,7 @@ EXTRA_DIST = \
     README.md           \
     AGENTS.md           \
     CLAUDE.md           \
+    ChangeLog.md        \
     CONTRIBUTING.md     \
     LICENSE             \
     LICENSING           \
