@@ -282,6 +282,28 @@ jobs:
           cmake --build build -j "$(nproc)"
           ctest --test-dir build -j "$(nproc)" --output-on-failure
 
+  abi:
+    name: ABI against the last release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the release tags
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config python3 \
+            abigail-tools
+      - name: Build/restore wolfSSL (full, minimum release)
+        uses: ./.github/actions/build-wolfssl
+        with:
+          config: full
+          ref: v5.9.4-stable   # as cmake-full-floor; tag and HEAD build on it
+          save: "false"   # PR is restore-only; the nightly reseeds the cache
+      - name: Check the shared library version against the ABI change
+        run: scripts/ci/check-abi.sh --wolfssl "$WOLFSSL_PREFIX"
+
   no-posix-arm:
     name: header hygiene (freestanding ARM + config resolution)
     runs-on: ubuntu-latest
