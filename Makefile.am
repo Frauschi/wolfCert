@@ -54,6 +54,7 @@ endif
 
 libwolfcert_la_CFLAGS  = $(AM_CFLAGS) $(CFLAG_VISIBILITY)
 libwolfcert_la_LIBADD  = $(WOLFSSL_LIBS)
+# Shared library version; CONTRIBUTING.md says when to bump it.
 libwolfcert_la_LDFLAGS = -version-info 1:0:0 -no-undefined
 
 wolfcertincludedir = $(includedir)/wolfcert
