@@ -26,6 +26,7 @@ PR stands for Pull Request, and PR <NUMBER> references a GitHub pull request num
 * Added `wolfcert_buffer_free_secure`, which wipes a buffer holding a key before freeing it. (PR 25)
 * Added conversion of indefinite-length PKCS#7 replies, as MTG CLM sends, to DER before verifying, when wolfSSL has `ASN_BER_TO_DER` (`--enable-indef`). (PR 87)
 * Added `WOLFCERT_ERR_CONN_CLOSED`, `WOLFCERT_ERR_TLS_PEER_REJECTED` (a TLS 1.3 server refused the client certificate), `WOLFCERT_ERR_TLS_UNTRUSTED` (the server certificate failed verification, or a trust anchor is not valid at the device time) and `WOLFCERT_ERR_TIMEOUT`. (PR 15, PR 75, PR 78)
+* Added `WOLFCERT_VERSION_HEX` and `wolfcert_version_hex` for a numeric version check at build and run time. (PR XX)
 
 ## API Changes
 

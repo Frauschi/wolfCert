@@ -93,6 +93,16 @@ if [ -z "$am_ver" ] || [ "$am_ver" != "$cmake_ver" ] || \
     status=1
 fi
 
+hex="$(sed -n 's/^#define WOLFCERT_VERSION_HEX \(0x[0-9A-Fa-f]*\)$/\1/p' \
+    "$ROOT/wolfcert/version.h")"
+IFS=. read -r v_maj v_min v_pat <<<"$hdr_ver"
+hex_want="$(printf '0x%02d%03d%03d' "$v_maj" "$v_min" "$v_pat")"
+if [ "$hex" != "$hex_want" ]; then
+    echo "ERROR: wolfcert/version.h WOLFCERT_VERSION_HEX ${hex:-?} does not"\
+         "match WOLFCERT_VERSION_STRING '$hdr_ver' ($hex_want)"
+    status=1
+fi
+
 # Libtool's -version-info C:R:A installs libwolfcert.so.<C-A>.<A>.<R>.
 lt="$(sed -n 's/.*-version-info \([0-9]*:[0-9]*:[0-9]*\).*/\1/p' "$ROOT/Makefile.am")"
 IFS=: read -r lt_c lt_r lt_a <<<"$lt"

@@ -24,14 +24,21 @@
 #define WOLFCERT_VERSION_MINOR 0
 #define WOLFCERT_VERSION_PATCH 0
 #define WOLFCERT_VERSION_STRING "1.0.0"
+/* 0xMMNNNPPP in decimal digits, as wolfSSL's LIBWOLFSSL_VERSION_HEX: 1.2.3
+ * is 0x01002003. */
+#define WOLFCERT_VERSION_HEX 0x01000000
 
 #include <wolfcert/api.h>
+
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 WOLFCERT_API const char* wolfcert_version_string(void);
+/* WOLFCERT_VERSION_HEX of the library that is running. */
+WOLFCERT_API uint32_t wolfcert_version_hex(void);
 
 #ifdef __cplusplus
 }
