@@ -408,9 +408,12 @@ else()
 endif()
 add_library(wolfCert::wolfcert ALIAS wolfcert)
 
+# The MACHO_* values are what libtool gives -version-info on macOS.
 set_target_properties(wolfcert PROPERTIES
     VERSION   1.0.0
     SOVERSION 1
+    MACHO_COMPATIBILITY_VERSION 2
+    MACHO_CURRENT_VERSION       2.0
     C_VISIBILITY_PRESET hidden)
 
 target_include_directories(wolfcert
